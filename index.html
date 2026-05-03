@@ -1,0 +1,1563 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Glowd | iPhone Store · Santa Fe</title>
+  <meta name="description" content="Glowd - iPhone Store en Santa Fe. Sellados, usados verificados y servicio técnico especializado. Envíos a todo el país.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0a0a;
+      --bg-card: #101010;
+      --bg-card-hover: #161616;
+      --text: #f5f2ed;
+      --text-muted: #777;
+      --text-dim: #3a3a3a;
+      --border: #1c1c1c;
+      --border-mid: #272727;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* ── CANVAS PARTICLES ── */
+    #particles-canvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    body > *:not(#particles-canvas) { position: relative; z-index: 1; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 200;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2.5rem;
+      border-bottom: 1px solid transparent;
+      transition: background .35s, border-color .35s;
+    }
+
+    nav.scrolled {
+      background: rgba(10,10,10,.92);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom-color: var(--border);
+    }
+
+    .nav-brand { display: flex; align-items: center; gap: 10px; }
+
+    .nav-brand-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.45rem;
+      letter-spacing: .1em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: .85rem;
+      color: var(--text-muted);
+      letter-spacing: .02em;
+      transition: color .2s;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .nav-cta {
+      background: var(--text) !important;
+      color: var(--bg) !important;
+      padding: .45rem 1.2rem !important;
+      border-radius: 2px;
+      font-weight: 600 !important;
+      transition: opacity .2s !important;
+    }
+
+    .nav-cta:hover { opacity: .82 !important; }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+      background: none;
+      border: none;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 22px;
+      height: 1.5px;
+      background: var(--text);
+      transition: transform .3s, opacity .3s;
+    }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 0 2.5rem 6rem;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-inner { max-width: 1100px; margin: 0 auto; width: 100%; }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--border-mid);
+      padding: .35rem .9rem;
+      border-radius: 100px;
+      font-size: .75rem;
+      color: var(--text-muted);
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+      opacity: 0;
+      animation: fadeUp .6s .1s ease forwards;
+    }
+
+    .hero-badge-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: #4ade80;
+      flex-shrink: 0;
+      animation: blink 2.5s ease-in-out infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: .3; transform: scale(.7); }
+    }
+
+    .hero-line {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(4.5rem, 13vw, 10rem);
+      line-height: .88;
+      letter-spacing: .01em;
+      display: block;
+      overflow: hidden;
+    }
+
+    .hero-line-inner {
+      display: block;
+      opacity: 0;
+      transform: translateY(100%);
+    }
+
+    .hero-line-inner.animate { animation: slideUp .7s ease forwards; }
+    .hero-line-inner.delay-1 { animation-delay: .2s; }
+    .hero-line-inner.delay-2 { animation-delay: .35s; }
+    .hero-line-inner.delay-3 { animation-delay: .5s; }
+
+    @keyframes slideUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-title em {
+      font-style: normal;
+      color: var(--text-muted);
+    }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      font-weight: 300;
+      max-width: 440px;
+      line-height: 1.65;
+      margin-top: 1.75rem;
+      margin-bottom: 2.5rem;
+      opacity: 0;
+      animation: fadeUp .6s .65s ease forwards;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp .6s .8s ease forwards;
+    }
+
+    /* ── BUTTONS ── */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--text);
+      color: var(--bg);
+      padding: .85rem 1.75rem;
+      border-radius: 2px;
+      font-weight: 600;
+      font-size: .88rem;
+      letter-spacing: .02em;
+      transition: opacity .2s, transform .2s;
+      white-space: nowrap;
+    }
+
+    .btn-primary:hover { opacity: .85; transform: translateY(-1px); }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--border-mid);
+      color: var(--text);
+      padding: .85rem 1.75rem;
+      border-radius: 2px;
+      font-weight: 400;
+      font-size: .88rem;
+      letter-spacing: .02em;
+      transition: border-color .2s, background .2s, transform .2s;
+      white-space: nowrap;
+    }
+
+    .btn-secondary:hover {
+      border-color: #444;
+      background: rgba(255,255,255,.03);
+      transform: translateY(-1px);
+    }
+
+    /* ── STATS ── */
+    #stats { border-bottom: 1px solid var(--border); }
+
+    .stats-grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 3rem 2.5rem;
+    }
+
+    .stat-item {
+      padding: 1rem 2rem 1rem 0;
+      border-right: 1px solid var(--border);
+    }
+
+    .stat-item:last-child { border-right: none; padding-right: 0; }
+    .stat-item:not(:first-child) { padding-left: 2rem; }
+
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3.8rem;
+      line-height: 1;
+      display: block;
+    }
+
+    .stat-label {
+      font-size: .78rem;
+      color: var(--text-muted);
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      margin-top: .2rem;
+      display: block;
+    }
+
+    /* ── SECTION COMMON ── */
+    .sec {
+      padding: 6rem 2.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sec-inner { max-width: 1100px; margin: 0 auto; }
+
+    .sec-label {
+      font-size: .72rem;
+      color: var(--text-dim);
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      margin-bottom: .6rem;
+    }
+
+    .sec-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.8rem, 5.5vw, 4.5rem);
+      line-height: .92;
+      margin-bottom: .6rem;
+      position: relative;
+      display: inline-block;
+    }
+
+    .sec-title::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--text-dim);
+      transition: width .6s ease;
+    }
+
+    .sec-title.visible::after { width: 100%; }
+
+    .sec-desc {
+      color: var(--text-muted);
+      font-size: .9rem;
+      font-weight: 300;
+      max-width: 420px;
+      margin-top: .75rem;
+      margin-bottom: 3rem;
+      line-height: 1.65;
+    }
+
+    /* ── PRODUCTS GRID ── */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      border: 1px solid var(--border);
+      gap: 1px;
+      background: var(--border);
+    }
+
+    .product-card {
+      background: var(--bg-card);
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: .85rem;
+      transition: background .25s, transform .25s;
+    }
+
+    .product-card:hover {
+      background: var(--bg-card-hover);
+      transform: translateY(-3px);
+      z-index: 2;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: .62rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: .22rem .65rem;
+      border-radius: 2px;
+      width: fit-content;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .badge::after {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.12), transparent);
+      animation: shimmer 3s ease infinite;
+    }
+
+    @keyframes shimmer {
+      0% { left: -100%; }
+      60%, 100% { left: 160%; }
+    }
+
+    .badge-sealed {
+      background: rgba(245,242,237,.07);
+      color: #d4d1cc;
+      border: 1px solid rgba(245,242,237,.14);
+    }
+
+    .badge-used {
+      background: rgba(120,180,255,.07);
+      color: #7ab3ff;
+      border: 1px solid rgba(120,180,255,.18);
+    }
+
+    .product-model {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.65rem;
+      line-height: 1.05;
+    }
+
+    .product-storage {
+      font-size: .8rem;
+      color: var(--text-muted);
+      margin-top: -.4rem;
+    }
+
+    .btn-card {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid var(--border-mid);
+      color: var(--text);
+      padding: .6rem 1rem;
+      border-radius: 2px;
+      font-size: .8rem;
+      font-weight: 500;
+      transition: border-color .2s, background .2s, transform .2s;
+    }
+
+    .btn-card:hover {
+      border-color: #3a3a3a;
+      background: rgba(255,255,255,.04);
+      transform: translateX(2px);
+    }
+
+    /* ── ACCESSORIES ── */
+    .acc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      border: 1px solid var(--border);
+      gap: 1px;
+      background: var(--border);
+    }
+
+    .acc-card {
+      background: var(--bg-card);
+      padding: 2.25rem 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: .85rem;
+      transition: background .25s, transform .25s;
+    }
+
+    .acc-card:hover { background: var(--bg-card-hover); transform: translateY(-3px); z-index: 2; }
+
+    .acc-icon { margin-bottom: .25rem; }
+
+    .acc-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.75rem;
+      line-height: 1;
+    }
+
+    .acc-tag {
+      font-size: .7rem;
+      color: var(--text-dim);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .acc-desc {
+      font-size: .85rem;
+      color: var(--text-muted);
+      font-weight: 300;
+      line-height: 1.6;
+    }
+
+    /* ── SERVICE GRID ── */
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      border: 1px solid var(--border);
+      gap: 1px;
+      background: var(--border);
+    }
+
+    .service-card {
+      background: var(--bg-card);
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: .75rem;
+      transition: background .25s, transform .25s;
+    }
+
+    .service-card:hover { background: var(--bg-card-hover); transform: translateY(-3px); z-index: 2; }
+
+    .service-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3.2rem;
+      color: var(--text-dim);
+      line-height: 1;
+      transition: color .3s;
+    }
+
+    .service-card:hover .service-num { color: #3a3a3a; }
+
+    .service-name {
+      font-size: .95rem;
+      font-weight: 600;
+      letter-spacing: .01em;
+    }
+
+    .service-desc {
+      font-size: .82rem;
+      color: var(--text-muted);
+      font-weight: 300;
+      line-height: 1.55;
+    }
+
+    /* ── CTA FINAL ── */
+    #cta-final {
+      background: #0d0d0d;
+      padding: 8rem 2.5rem;
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .cta-inner { max-width: 680px; margin: 0 auto; }
+
+    .cta-eyebrow {
+      font-size: .72rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 1.25rem;
+      display: block;
+    }
+
+    .cta-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3.5rem, 8vw, 7rem);
+      line-height: .9;
+      margin-bottom: 1.5rem;
+    }
+
+    .cta-text {
+      color: var(--text-muted);
+      font-size: .95rem;
+      font-weight: 300;
+      line-height: 1.75;
+      margin-bottom: 2.75rem;
+    }
+
+    /* ── FOOTER ── */
+    footer { padding: 4rem 2.5rem 2.5rem; }
+
+    .footer-inner { max-width: 1100px; margin: 0 auto; }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1fr 1fr;
+      gap: 3rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 2rem;
+    }
+
+    .footer-desc {
+      font-size: .85rem;
+      color: var(--text-muted);
+      font-weight: 300;
+      max-width: 240px;
+      line-height: 1.65;
+      margin-top: .85rem;
+    }
+
+    .footer-col h4 {
+      font-size: .68rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 1.1rem;
+    }
+
+    .footer-col ul { list-style: none; }
+    .footer-col li { margin-bottom: .6rem; }
+
+    .footer-col a {
+      font-size: .85rem;
+      color: var(--text-muted);
+      transition: color .2s;
+    }
+
+    .footer-col a:hover { color: var(--text); }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: .78rem;
+      color: var(--text-dim);
+    }
+
+    /* ── FLOATING WA ── */
+    .wa-float {
+      position: fixed;
+      bottom: 1.75rem;
+      right: 1.75rem;
+      z-index: 300;
+      width: 56px;
+      height: 56px;
+      background: #25d366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 22px rgba(37,211,102,.3);
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .wa-float:hover {
+      transform: scale(1.08);
+      box-shadow: 0 6px 30px rgba(37,211,102,.48);
+    }
+
+    /* ── AI ASSISTANT ── */
+    .ai-btn {
+      position: fixed;
+      bottom: 5.5rem;
+      right: 1.75rem;
+      z-index: 300;
+      width: 52px;
+      height: 52px;
+      background: var(--bg-card-hover);
+      border: 1px solid var(--border-mid);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform .2s, border-color .2s, background .2s;
+      box-shadow: 0 4px 20px rgba(0,0,0,.5);
+    }
+
+    .ai-btn:hover {
+      transform: scale(1.08);
+      border-color: #444;
+      background: #1e1e1e;
+    }
+
+    .ai-chat {
+      position: fixed;
+      bottom: 10rem;
+      right: 1.75rem;
+      z-index: 300;
+      width: 320px;
+      background: #0f0f0f;
+      border: 1px solid var(--border-mid);
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform: scale(.9) translateY(20px);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform .25s ease, opacity .25s ease;
+      box-shadow: 0 20px 60px rgba(0,0,0,.7);
+    }
+
+    .ai-chat.open {
+      transform: scale(1) translateY(0);
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .ai-chat-header {
+      padding: 1rem 1.2rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .ai-chat-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: .85rem;
+      font-weight: 600;
+    }
+
+    .ai-status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #4ade80;
+      animation: blink 2s infinite;
+    }
+
+    .ai-chat-close {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 1.1rem;
+      padding: 2px 6px;
+      transition: color .2s;
+    }
+
+    .ai-chat-close:hover { color: var(--text); }
+
+    .ai-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: .75rem;
+      max-height: 280px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border-mid) transparent;
+    }
+
+    .ai-msg {
+      max-width: 85%;
+      padding: .6rem .85rem;
+      border-radius: 6px;
+      font-size: .82rem;
+      line-height: 1.55;
+      animation: fadeUp .25s ease both;
+    }
+
+    .ai-msg.bot {
+      background: var(--bg-card-hover);
+      border: 1px solid var(--border);
+      color: var(--text);
+      align-self: flex-start;
+    }
+
+    .ai-msg.user {
+      background: var(--text);
+      color: var(--bg);
+      align-self: flex-end;
+      font-weight: 500;
+    }
+
+    .ai-quick-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .4rem;
+      padding: .5rem 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .ai-quick-btn {
+      font-size: .72rem;
+      padding: .3rem .7rem;
+      border: 1px solid var(--border-mid);
+      border-radius: 100px;
+      color: var(--text-muted);
+      cursor: pointer;
+      background: none;
+      transition: border-color .2s, color .2s;
+      white-space: nowrap;
+    }
+
+    .ai-quick-btn:hover { border-color: #444; color: var(--text); }
+
+    .ai-input-row {
+      display: flex;
+      gap: .5rem;
+      padding: .75rem 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .ai-input {
+      flex: 1;
+      background: var(--bg-card);
+      border: 1px solid var(--border-mid);
+      border-radius: 4px;
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: .82rem;
+      padding: .5rem .75rem;
+      outline: none;
+      transition: border-color .2s;
+    }
+
+    .ai-input:focus { border-color: #3a3a3a; }
+    .ai-input::placeholder { color: var(--text-dim); }
+
+    .ai-send {
+      background: var(--text);
+      color: var(--bg);
+      border: none;
+      border-radius: 4px;
+      padding: .5rem .75rem;
+      cursor: pointer;
+      font-size: .82rem;
+      font-weight: 600;
+      transition: opacity .2s;
+    }
+
+    .ai-send:hover { opacity: .85; }
+
+    .ai-wa-link {
+      text-align: center;
+      padding: .6rem;
+      font-size: .72rem;
+      color: var(--text-dim);
+      border-top: 1px solid var(--border);
+    }
+
+    .ai-wa-link a { color: #4ade80; transition: opacity .2s; }
+    .ai-wa-link a:hover { opacity: .75; }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity .55s ease, transform .55s ease;
+    }
+
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-20px);
+      transition: opacity .55s ease, transform .55s ease;
+    }
+
+    .reveal-left.visible { opacity: 1; transform: translateX(0); }
+
+    /* stagger delays */
+    .d1 { transition-delay: .05s; }
+    .d2 { transition-delay: .1s; }
+    .d3 { transition-delay: .15s; }
+    .d4 { transition-delay: .2s; }
+    .d5 { transition-delay: .25s; }
+    .d6 { transition-delay: .3s; }
+    .d7 { transition-delay: .35s; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .footer-top { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      nav { padding: 0 1.25rem; }
+
+      .nav-links {
+        display: none;
+        position: fixed;
+        top: 64px; left: 0; right: 0;
+        flex-direction: column;
+        background: rgba(10,10,10,.97);
+        backdrop-filter: blur(20px);
+        padding: 2rem 1.5rem 2.5rem;
+        gap: 1.5rem;
+        border-bottom: 1px solid var(--border);
+        z-index: 150;
+      }
+
+      .nav-links.open { display: flex; }
+      .hamburger { display: flex; }
+
+      #hero {
+        justify-content: flex-start;
+        padding: 7rem 1.25rem 4rem;
+        min-height: auto;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        padding: 2rem 1.25rem;
+        gap: 0;
+        background: var(--border);
+      }
+
+      .stat-item {
+        background: var(--bg);
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding: 1.5rem 1.25rem;
+      }
+
+      .stat-item:nth-child(odd) { border-right: 1px solid var(--border); }
+      .stat-item:nth-child(3),
+      .stat-item:nth-child(4) { border-bottom: none; }
+      .stat-item:not(:first-child) { padding-left: 1.25rem; }
+
+      .sec { padding: 4rem 1.25rem; }
+      #cta-final { padding: 5rem 1.25rem; }
+      footer { padding: 3rem 1.25rem 2rem; }
+      .footer-top { grid-template-columns: 1fr; gap: 2rem; }
+      .footer-bottom { flex-direction: column; gap: .4rem; text-align: center; }
+      .hero-actions { flex-direction: column; }
+      .btn-primary, .btn-secondary { justify-content: center; }
+
+      .ai-chat { width: calc(100vw - 2rem); right: 1rem; bottom: 9rem; }
+      .ai-btn { bottom: 5rem; }
+    }
+
+    @media (max-width: 480px) {
+      .products-grid { grid-template-columns: 1fr 1fr; }
+      .acc-grid { grid-template-columns: 1fr; }
+      .service-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 360px) {
+      .products-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="particles-canvas"></canvas>
+
+<!-- ───────── NAV ───────── -->
+<nav id="navbar">
+  <a href="#hero" class="nav-brand">
+    <!-- Logo: círculo negro con G blanca, fiel al original -->
+    <svg width="34" height="34" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="20" cy="20" r="20" fill="#0a0a0a"/>
+      <path d="M 21.5 20 L 31 20 A 11 11 0 1 1 25.5 10.5"
+        stroke="white" stroke-width="5.5" fill="none"
+        stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span class="nav-brand-name">GLOWD</span>
+  </a>
+
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#sellados">Sellados</a></li>
+    <li><a href="#usados">Usados</a></li>
+    <li><a href="#accesorios">Accesorios</a></li>
+    <li><a href="#servicio">Serv. Técnico</a></li>
+    <li>
+      <a href="https://wa.me/5493425174996?text=Hola%20Glowd%2C%20quiero%20consultar" target="_blank" class="nav-cta">
+        Consultar
+      </a>
+    </li>
+  </ul>
+
+  <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menú">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+
+<!-- ───────── HERO ───────── -->
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">
+      <span class="hero-badge-dot"></span>
+      Santa Fe · Envíos a todo el país
+    </div>
+
+    <h1>
+      <span class="hero-line"><span class="hero-line-inner animate delay-1">Tu próximo</span></span>
+      <span class="hero-line hero-title"><span class="hero-line-inner animate delay-2"><em>iPhone,</em></span></span>
+      <span class="hero-line"><span class="hero-line-inner animate delay-3">acá.</span></span>
+    </h1>
+
+    <p class="hero-sub">
+      Sellados, usados verificados y servicio técnico especializado.<br>
+      Atención personalizada, respuesta inmediata.
+    </p>
+
+    <div class="hero-actions">
+      <a href="https://wa.me/5493425174996?text=Hola%20Glowd%2C%20quiero%20consultar%20sobre%20iPhones" target="_blank" class="btn-primary">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Consultar por WhatsApp
+      </a>
+      <a href="#sellados" class="btn-secondary">
+        Ver stock
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ───────── STATS ───────── -->
+<div id="stats">
+  <div class="stats-grid">
+    <div class="stat-item reveal d1">
+      <span class="stat-num" data-count="20" data-suffix="+">0</span>
+      <span class="stat-label">Modelos en stock</span>
+    </div>
+    <div class="stat-item reveal d2">
+      <span class="stat-num" data-count="100" data-suffix="%">0</span>
+      <span class="stat-label">Equipos verificados</span>
+    </div>
+    <div class="stat-item reveal d3">
+      <span class="stat-num" data-count="3" data-suffix="+">0</span>
+      <span class="stat-label">Años de experiencia</span>
+    </div>
+    <div class="stat-item reveal d4">
+      <span class="stat-num">SF</span>
+      <span class="stat-label">Retiro en oficina</span>
+    </div>
+  </div>
+</div>
+
+
+<!-- ───────── SELLADOS ───────── -->
+<section class="sec" id="sellados">
+  <div class="sec-inner">
+    <p class="sec-label reveal">Stock disponible</p>
+    <h2 class="sec-title reveal">iPhones<br>Sellados</h2>
+    <p class="sec-desc reveal">Nuevos, en caja cerrada, con garantía. Consultá disponibilidad y precio por WhatsApp.</p>
+
+    <div class="products-grid">
+      <div class="product-card reveal d1">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none"><rect x="9" y="1" width="18" height="34" rx="3.5" stroke="#3a3a3a" stroke-width="1.2"/><rect x="12" y="5" width="12" height="20" rx="1" fill="#141414"/><circle cx="18" cy="31" r="1.4" fill="#2a2a2a"/><rect x="15" y="1.5" width="6" height="1.8" rx=".9" fill="#2a2a2a"/></svg>
+        <span class="badge badge-sealed">Sellado</span>
+        <div><div class="product-model">iPhone 15</div><div class="product-storage">128 GB</div></div>
+        <a href="https://wa.me/5493425174996?text=Hola%20Glowd%2C%20quiero%20consultar%20por%20el%20iPhone%2015%20128GB%20sellado" target="_blank" class="btn-card">Consultar →</a>
+      </div>
+
+      <div class="product-card reveal d2">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none"><rect x="9" y="1" width="18" height="34" rx="3.5" stroke="#3a3a3a" stroke-width="1.2"/><rect x="12" y="5" width="12" height="20" rx="1" fill="#141414"/><circle cx="18" cy="31" r="1.4" fill="#2a2a2a"/><rect x="15" y="1.5" width="6" height="1.8" rx=".9" fill="#2a2a2a"/></svg>
+        <span class="badge badge-sealed">Sellado</span>
+        <div><div class="product-model">iPhone 15</div><div class="product-storage">256 GB</div></div>
+        <a href="https://wa.me/5493425174996?text=Hola%20Glowd%2C%20quiero%20consultar%20por%20el%20iPhone%2015%20256GB%20sellado" target="_blank" class="btn-card">Consultar →</a>
+      </div>
+
+      <div class="product-card reveal d3">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none"><rect x="9" y="1" width="18" height="34" rx="3.5" stroke="#3a3a3a" stroke-width="1.2"/><rect x="12" y="5" width="12" height="20" rx="1" fill="#141414"/><circle cx="18" cy="31" r="1.4" fill="#2a2a2a"/><rect x="15" y="1.5" width="6" height="1.8" rx=".9" fill="#2a2a2a"/></svg>
+        <span class="badge badge-sealed">Sellado</span>
+        <div><div class="product-model">iPhone 16</div><div class="product-storage">128 GB</div></div>
+        <a href="https://wa.me/5493425174996?text=Hola%20Glowd%2C%20quiero%20consultar%20por%20el%20iPhone%2016%20128GB%20sellado" target="_blank" class="btn-card">Consultar →</a>
+      </div>
+
+      <div class="product-card reveal d4">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none"><rect x="9" y="1" width="18" height="34" rx="3.5" stroke="#3a3a3a" stroke-width="1.2"/><rect x="12" y="5" width="12" height="20" rx="1" fill="#141414"/><circle cx="18" cy="31" r="1.4" fill="#2a2a2a"/><rect x="15" y="1.5" width="6" height="1.8" rx=".9" fill="#2a2a2a"/></svg>
+        <span class="badge badge-sealed">Sellado</span>
+        <div><div class="product-model">iPhone 16</div><div class="product-storage">256 GB</div></div>
+        <a href="https://wa.me/5493425174996?text=Hola%20Glowd%2C%20quiero%20consultar%20por%20el%20iPhone%2016%20256GB%20sellado" target="_blank" class="btn-card">Consultar →</a>
+      </div>
+
+      <div class="product-card reveal d5">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none"><rect x="9" y="1" width="18" height="34" rx="4" stroke="#444" stroke-width="1.2"/><rect x="12" y="5" width="12" height="20" rx="1" fill="#141414"/><circle cx="18" cy="31" r="1.4" fill="#333"/><ellipse cx="18" cy="3" rx="3" ry="1.2" fill="#333"/></svg>
+        <span class="badge badge-sealed">Sellado</span>
+        <div><div class="product-model">iPhone 17</div><div class="product-storage">256 GB</div></div>
+        <a href="https://wa.me/5493425174996?text=Hola%20Glowd%2C%20quiero%20consultar%20por%20el%20iPhone%2017%20256GB%20sellado" target="_blank" class="btn-card">Consultar →</a>
+      </div>
+
+      <div class="product-card reveal d6">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none"><rect x="9" y="1" width="18" height="34" rx="4" stroke="#555" stroke-width="1.2"/><rect x="12" y="5" width="12" height="21" rx="1" fill="#141414"/><circle cx="18" cy="31" r="1.4" fill="#3a3a3a"/><ellipse cx="18" cy="3" rx="3" ry="1.2" fill="#3a3a3a"/><rect x="12.5" y="6.5" width="5" height="5" rx="1.5" fill="#1c1c1c"/><rect x="19" y="6.5" width="5" height="5" rx="1.5" fill="#1c1c1c"/></svg>
+        <span class="badge badge-sealed">Sellado</span>
+        <div><div class="product-model">iPhone 17 Pro</div><div class="product-storage">256 GB</div></div>
+        <a href="https://wa.me/5493425174996?text=Hola%20Glowd%2C%20quiero%20consultar%20por%20el%20iPhone%2017%20Pro%20256GB%20sellado" target="_blank" class="btn-card">Consultar →</a>
+      </div>
+
+      <div class="product-card reveal d7">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none"><rect x="7" y="1" width="22" height="34" rx="4.5" stroke="#555" stroke-width="1.2"/><rect x="10" y="5" width="16" height="21" rx="1" fill="#141414"/><circle cx="18" cy="31" r="1.4" fill="#3a3a3a"/><ellipse cx="18" cy="3" rx="3.5" ry="1.2" fill="#3a3a3a"/><rect x="11" y="6.5" width="6" height="6" rx="2" fill="#1c1c1c"/><rect x="19" y="6.5" width="6" height="6" rx="2" fill="#1c1c1c"/></svg>
+        <span class="badge badge-sealed">Sellado</span>
+        <div><div class="product-model">iPhone 17 Pro Max</div><div class="product-storage">256 GB</div></div>
+        <a href="https://wa.me/5493425174996?text=Hola%20Glowd%2C%20quiero%20consultar%20por%20el%20iPhone%2017%20Pro%20Max%20256GB%20sellado" target="_blank" class="btn-card">Consultar →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ───────── USADOS ───────── -->
+<section class="sec" id="usados">
+  <div class="sec-inner">
+    <p class="sec-label reveal">Originales verificados</p>
+    <h2 class="sec-title reveal">iPhones<br>Usados</h2>
+    <p class="sec-desc reveal">Todos revisados y verificados antes de la venta. Garantía incluida en cada equipo.</p>
+
+    <div class="products-grid">
+      <div class="product-card reveal d1">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none"><rect x="9" y="1" width="18" height="34" rx="3.5" stroke="#2e2e2e" stroke-width="1.2"/><rect x="12" y="5" width="12" height="20" rx="1" fill="#111"/><circle cx="18" cy="31" r="1.4" fill="#222"/><rect x="14" y="1.5" width="8" height="2" rx="1" fill="#222"/></svg>
+        <span class="badge badge-used">Usado · Verificado</span>
+        <div><div class="product-model">iPhone 13</div><div class="product-storage">128 GB</div></div>
+        <a href="https://wa.me/5493425174996?text=Hola%20Glowd%2C%20quiero%20consultar%20por%20el%20iPhone%2013%20128GB%20usado" target="_blank" class="btn-card">Consultar →</a>
+      </div>
+
+      <div class="product-card reveal d2">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none"><rect x="9" y="1" width="18" height="34" rx="3.5" stroke="#2e2e2e" stroke-width="1.2"/><rect x="12" y="5" width="12" height="20" rx="1" fill="#111"/><circle cx="18" cy="31" r="1.4" fill="#222"/><rect x="14" y="1.5" width="8" height="2" rx="1" fill="#222"/></svg>
+        <span class="badge badge-used">Usado · Verificado</span>
+        <div><div class="product-model">iPhone 13</div><div class="product-storage">256 GB</div></div>
+        <a href="https://wa.me/5493425174996?text=Hola%20Glowd%2C%20quiero%20consultar%20por%20el%20iPhone%2013%20256GB%20usado" target="_blank" class="btn-card">Consultar →</a>
+      </div>
+
+      <div class="product-card reveal d3">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none"><rect x="9" y="1" width="18" height="34" rx="3.5" stroke="#2e2e2e" stroke-width="1.2"/><rect x="12" y="5" width="12" height="20" rx="1" fill="#111"/><circle cx="18" cy="31" r="1.4" fill="#222"/><rect x="14" y="1.5" width="8" height="2" rx="1" fill="#222"/></svg>
+        <span class="badge badge-used">Usado · Verificado</span>
+        <div><div class="product-model">iPhone 14</div><div class="product-storage">128 GB</div></div>
+        <a href="https://wa.me/5493425174996?text=Hola%20Glowd%2C%20quiero%20consultar%20por%20el%20iPhone%2014%20128GB%20usado" target="_blank" class="btn-card">Consultar →</a>
+      </div>
+
+      <div class="product-card reveal d4">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none"><rect x="9" y="1" width="18" height="34" rx="3.5" stroke="#2e2e2e" stroke-width="1.2"/><rect x="12" y="5" width="12" height="20" rx="1" fill="#111"/><circle cx="18" cy="31" r="1.4" fill="#222"/><rect x="14" y="1.5" width="8" height="2" rx="1" fill="#222"/></svg>
+        <span class="badge badge-used">Usado · Verificado</span>
+        <div><div class="product-model">iPhone 14</div><div class="product-storage">256 GB</div></div>
+        <a href="https://wa.me/5493425174996?text=Hola%20Glowd%2C%20quiero%20consultar%20por%20el%20iPhone%2014%20256GB%20usado" target="_blank" class="btn-card">Consultar →</a>
+      </div>
+
+      <div class="product-card reveal d5">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none"><rect x="9" y="1" width="18" height="34" rx="3.5" stroke="#2e2e2e" stroke-width="1.2"/><rect x="12" y="5" width="12" height="20" rx="1" fill="#111"/><circle cx="18" cy="31" r="1.4" fill="#222"/><rect x="14" y="1.5" width="8" height="2" rx="1" fill="#222"/></svg>
+        <span class="badge badge-used">Usado · Verificado</span>
+        <div><div class="product-model">iPhone 14 Pro</div><div class="product-storage">256 GB</div></div>
+        <a href="https://wa.me/5493425174996?text=Hola%20Glowd%2C%20quiero%20consultar%20por%20el%20iPhone%2014%20Pro%20256GB%20usado" target="_blank" class="btn-card">Consultar →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ───────── ACCESORIOS ───────── -->
+<section class="sec" id="accesorios">
+  <div class="sec-inner">
+    <p class="sec-label reveal">Complementos</p>
+    <h2 class="sec-title reveal">Accesorios</h2>
+    <p class="sec-desc reveal">Los más pedidos, originales con garantía. Consultá disponibilidad.</p>
+
+    <div class="acc-grid">
+      <div class="acc-card reveal d1">
+        <div class="acc-icon">
+          <svg width="38" height="38" viewBox="0 0 38 38" fill="none">
+            <ellipse cx="11" cy="23" rx="5" ry="8" stroke="#3a3a3a" stroke-width="1.3"/>
+            <ellipse cx="27" cy="23" rx="5" ry="8" stroke="#3a3a3a" stroke-width="1.3"/>
+            <path d="M11 15 Q19 6 27 15" stroke="#3a3a3a" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="acc-tag">Audio</div>
+        <div class="acc-name">AirPods Pro</div>
+        <p class="acc-desc">Cancelación activa de ruido, modo transparencia y audio espacial. El complemento favorito de los usuarios Apple.</p>
+        <a href="https://wa.me/5493425174996?text=Hola%20Glowd%2C%20quiero%20consultar%20por%20los%20AirPods%20Pro" target="_blank" class="btn-card">Consultar →</a>
+      </div>
+
+      <div class="acc-card reveal d2">
+        <div class="acc-icon">
+          <svg width="38" height="38" viewBox="0 0 38 38" fill="none">
+            <path d="M8 18 Q19 8 30 18" stroke="#3a3a3a" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+            <circle cx="8" cy="20" r="3.5" stroke="#3a3a3a" stroke-width="1.3"/>
+            <circle cx="30" cy="20" r="3.5" stroke="#3a3a3a" stroke-width="1.3"/>
+            <line x1="8" y1="23.5" x2="8" y2="31" stroke="#3a3a3a" stroke-width="1.3" stroke-linecap="round"/>
+            <line x1="30" y1="23.5" x2="30" y2="31" stroke="#3a3a3a" stroke-width="1.3" stroke-linecap="round"/>
+            <circle cx="19" cy="11" r="2" fill="#2a2a2a"/>
+          </svg>
+        </div>
+        <div class="acc-tag">Wearable</div>
+        <div class="acc-name">Ray-Ban Meta</div>
+        <p class="acc-desc">Grabá, escuchá y conectá sin manos. Los anteojos inteligentes más pedidos del momento.</p>
+        <a href="https://wa.me/5493425174996?text=Hola%20Glowd%2C%20quiero%20consultar%20por%20los%20Ray-Ban%20Meta" target="_blank" class="btn-card">Consultar →</a>
+      </div>
+
+      <div class="acc-card reveal d3">
+        <div class="acc-icon">
+          <svg width="38" height="38" viewBox="0 0 38 38" fill="none">
+            <rect x="14" y="5" width="10" height="16" rx="2.5" stroke="#3a3a3a" stroke-width="1.3"/>
+            <line x1="19" y1="21" x2="19" y2="30" stroke="#3a3a3a" stroke-width="1.3" stroke-linecap="round"/>
+            <path d="M13 30 Q19 26 25 30" stroke="#3a3a3a" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+            <rect x="17" y="3" width="4" height="3" rx="1" fill="#2a2a2a"/>
+          </svg>
+        </div>
+        <div class="acc-tag">Carga</div>
+        <div class="acc-name">Cargador 20W USB-C</div>
+        <p class="acc-desc">Carga rápida compatible con todos los iPhone desde el 8. Original Apple, ciclo de vida extendido.</p>
+        <a href="https://wa.me/5493425174996?text=Hola%20Glowd%2C%20quiero%20consultar%20por%20el%20Cargador%2020W%20USB-C" target="_blank" class="btn-card">Consultar →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ───────── SERVICIO TÉCNICO ───────── -->
+<section class="sec" id="servicio">
+  <div class="sec-inner">
+    <p class="sec-label reveal">Reparaciones</p>
+    <h2 class="sec-title reveal">Servicio<br>Técnico</h2>
+    <p class="sec-desc reveal">Todas las marcas. Diagnóstico sin cargo. Presupuesto por WhatsApp en minutos.</p>
+
+    <div class="service-grid">
+      <div class="service-card reveal d1">
+        <div class="service-num">01</div>
+        <div class="service-name">Cambio de pantalla</div>
+        <p class="service-desc">Reemplazo de módulo completo. Display original o compatible de alta calidad según el modelo.</p>
+        <a href="https://wa.me/5493425174996?text=Hola%20Glowd%2C%20necesito%20presupuesto%20para%20cambio%20de%20pantalla%20en%20mi%20iPhone" target="_blank" class="btn-card">Pedir presupuesto →</a>
+      </div>
+
+      <div class="service-card reveal d2">
+        <div class="service-num">02</div>
+        <div class="service-name">Cambio de batería</div>
+        <p class="service-desc">Batería nueva, ciclos 0. Recuperá la autonomía de tu equipo al 100% desde el primer día.</p>
+        <a href="https://wa.me/5493425174996?text=Hola%20Glowd%2C%20necesito%20presupuesto%20para%20cambio%20de%20bater%C3%ADa%20en%20mi%20iPhone" target="_blank" class="btn-card">Pedir presupuesto →</a>
+      </div>
+
+      <div class="service-card reveal d3">
+        <div class="service-num">03</div>
+        <div class="service-name">Conector de carga</div>
+        <p class="service-desc">Reparación o reemplazo del pin Lightning o USB-C. Sin carga o carga intermitente.</p>
+        <a href="https://wa.me/5493425174996?text=Hola%20Glowd%2C%20necesito%20presupuesto%20para%20reparar%20el%20conector%20de%20carga%20de%20mi%20iPhone" target="_blank" class="btn-card">Pedir presupuesto →</a>
+      </div>
+
+      <div class="service-card reveal d4">
+        <div class="service-num">04</div>
+        <div class="service-name">Cámara y Face ID</div>
+        <p class="service-desc">Diagnóstico y reparación del módulo fotográfico y del sistema de reconocimiento facial.</p>
+        <a href="https://wa.me/5493425174996?text=Hola%20Glowd%2C%20necesito%20presupuesto%20por%20problema%20con%20c%C3%A1mara%20o%20Face%20ID%20en%20mi%20iPhone" target="_blank" class="btn-card">Pedir presupuesto →</a>
+      </div>
+
+      <div class="service-card reveal d5">
+        <div class="service-num">05</div>
+        <div class="service-name">Daño por agua</div>
+        <p class="service-desc">Limpieza profunda con ultrasonido y diagnóstico completo de equipos con daño por líquido.</p>
+        <a href="https://wa.me/5493425174996?text=Hola%20Glowd%2C%20necesito%20presupuesto%20por%20da%C3%B1o%20de%20agua%20en%20mi%20iPhone" target="_blank" class="btn-card">Pedir presupuesto →</a>
+      </div>
+
+      <div class="service-card reveal d6">
+        <div class="service-num">06</div>
+        <div class="service-name">Otros</div>
+        <p class="service-desc">Altavoces, micrófono, botones, vibrador, tapa trasera. Consultanos por cualquier falla.</p>
+        <a href="https://wa.me/5493425174996?text=Hola%20Glowd%2C%20quiero%20consultar%20por%20una%20falla%20en%20mi%20iPhone" target="_blank" class="btn-card">Pedir presupuesto →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ───────── CTA FINAL ───────── -->
+<section id="cta-final">
+  <div class="cta-inner">
+    <span class="cta-eyebrow reveal">Empezá ahora</span>
+    <h2 class="cta-title reveal">¿Listo para<br>el salto?</h2>
+    <p class="cta-text reveal">
+      Atención personalizada, sin vueltas.<br>
+      Escribinos y te respondemos al instante.<br>
+      Envíos a todo el país · Retiro en Santa Fe.
+    </p>
+    <a href="https://wa.me/5493425174996?text=Hola%20Glowd%2C%20quiero%20consultar" target="_blank" class="btn-primary reveal" style="font-size:.95rem;padding:1rem 2.5rem;margin:0 auto;">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Escribinos ahora
+    </a>
+  </div>
+</section>
+
+
+<!-- ───────── FOOTER ───────── -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <a href="#hero" class="nav-brand" style="display:flex;align-items:center;gap:10px;">
+          <svg width="30" height="30" viewBox="0 0 40 40" fill="none">
+            <circle cx="20" cy="20" r="20" fill="#111"/>
+            <path d="M 21.5 20 L 31 20 A 11 11 0 1 1 25.5 10.5"
+              stroke="white" stroke-width="5.5" fill="none"
+              stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span style="font-family:'Bebas Neue',sans-serif;font-size:1.2rem;letter-spacing:.1em;">GLOWD</span>
+        </a>
+        <p class="footer-desc">iPhone Store en Santa Fe. Sellados, usados verificados y servicio técnico especializado. Atención personalizada por WhatsApp.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Stock</h4>
+        <ul>
+          <li><a href="#sellados">iPhones Sellados</a></li>
+          <li><a href="#usados">iPhones Usados</a></li>
+          <li><a href="#accesorios">Accesorios</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Servicio</h4>
+        <ul>
+          <li><a href="#servicio">Cambio de pantalla</a></li>
+          <li><a href="#servicio">Cambio de batería</a></li>
+          <li><a href="#servicio">Conector de carga</a></li>
+          <li><a href="#servicio">Cámara y Face ID</a></li>
+          <li><a href="#servicio">Daño por agua</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <ul>
+          <li><a href="https://wa.me/5493425174996" target="_blank">WhatsApp</a></li>
+          <li><a href="https://instagram.com/glowd_ar" target="_blank">@glowd_ar</a></li>
+          <li><a href="#hero">Santa Fe, Argentina</a></li>
+          <li><a href="#hero">Envíos a todo el país</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2025 Glowd · iPhone Store</span>
+      <span>Santa Fe, Argentina</span>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ───────── BOTÓN FLOTANTE WA ───────── -->
+<a href="https://wa.me/5493425174996?text=Hola%20Glowd%2C%20quiero%20consultar" target="_blank" class="wa-float" title="Consultar por WhatsApp" aria-label="WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+
+<!-- ───────── ASISTENTE IA ───────── -->
+<button class="ai-btn" id="aiBtn" onclick="toggleChat()" aria-label="Asistente IA">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f5f2ed" stroke-width="1.5" stroke-linecap="round">
+    <path d="M12 2a8 8 0 0 1 8 8c0 3-1.6 5.6-4 7.1V20a1 1 0 0 1-1 1h-6a1 1 0 0 1-1-1v-2.9A8 8 0 0 1 4 10a8 8 0 0 1 8-8z"/>
+    <line x1="9" y1="10" x2="9" y2="10" stroke-width="2"/>
+    <line x1="12" y1="10" x2="12" y2="10" stroke-width="2"/>
+    <line x1="15" y1="10" x2="15" y2="10" stroke-width="2"/>
+  </svg>
+</button>
+
+<div class="ai-chat" id="aiChat">
+  <div class="ai-chat-header">
+    <div class="ai-chat-title">
+      <span class="ai-status-dot"></span>
+      Asistente Glowd
+    </div>
+    <button class="ai-chat-close" onclick="toggleChat()">✕</button>
+  </div>
+
+  <div class="ai-messages" id="aiMessages">
+    <div class="ai-msg bot">¡Hola! Soy el asistente de Glowd. Puedo ayudarte con info sobre modelos, stock, envíos y servicio técnico. ¿Qué necesitás?</div>
+  </div>
+
+  <div class="ai-quick-btns">
+    <button class="ai-quick-btn" onclick="askQuick('¿Qué modelos tienen?')">¿Qué modelos?</button>
+    <button class="ai-quick-btn" onclick="askQuick('¿Hacen plan canje?')">Plan canje</button>
+    <button class="ai-quick-btn" onclick="askQuick('¿Envían a todo el país?')">Envíos</button>
+    <button class="ai-quick-btn" onclick="askQuick('¿Qué reparaciones hacen?')">Reparaciones</button>
+  </div>
+
+  <div class="ai-input-row">
+    <input class="ai-input" id="aiInput" type="text" placeholder="Escribí tu consulta..." onkeydown="if(event.key==='Enter') sendMsg()">
+    <button class="ai-send" onclick="sendMsg()">→</button>
+  </div>
+
+  <div class="ai-wa-link">
+    ¿Querés hablar directo? <a href="https://wa.me/5493425174996?text=Hola%20Glowd%2C%20quiero%20consultar" target="_blank">Escribí por WhatsApp →</a>
+  </div>
+</div>
+
+
+<script>
+// ── PARTICLES ──
+(function() {
+  const canvas = document.getElementById('particles-canvas');
+  const ctx = canvas.getContext('2d');
+  let W, H, pts = [];
+
+  function resize() {
+    W = canvas.width  = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize, { passive: true });
+
+  for (let i = 0; i < 65; i++) {
+    pts.push({
+      x: Math.random() * window.innerWidth,
+      y: Math.random() * window.innerHeight,
+      r: Math.random() * 1.1 + 0.2,
+      dx: (Math.random() - 0.5) * 0.22,
+      dy: (Math.random() - 0.5) * 0.22,
+      o: Math.random() * 0.13 + 0.04
+    });
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    for (const p of pts) {
+      p.x = (p.x + p.dx + W) % W;
+      p.y = (p.y + p.dy + H) % H;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(245,242,237,${p.o})`;
+      ctx.fill();
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+// ── NAV SCROLL ──
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 10);
+}, { passive: true });
+
+// ── HAMBURGER ──
+function toggleMenu() {
+  document.getElementById('navLinks').classList.toggle('open');
+}
+document.querySelectorAll('#navLinks a').forEach(l => l.addEventListener('click', () => {
+  document.getElementById('navLinks').classList.remove('open');
+}));
+
+// ── REVEAL OBSERVER ──
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      revealObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+
+document.querySelectorAll('.reveal, .reveal-left, .sec-title').forEach(el => revealObs.observe(el));
+
+// ── COUNTER ANIMATION ──
+const counterObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target;
+    const target = +el.dataset.count;
+    const suffix = el.dataset.suffix || '';
+    if (!target) return;
+    let start = 0;
+    const step = target / 40;
+    const timer = setInterval(() => {
+      start = Math.min(start + step, target);
+      el.textContent = Math.round(start) + suffix;
+      if (start >= target) clearInterval(timer);
+    }, 30);
+    counterObs.unobserve(el);
+  });
+}, { threshold: 0.5 });
+
+document.querySelectorAll('[data-count]').forEach(el => counterObs.observe(el));
+
+// ── AI ASSISTANT ──
+let chatOpen = false;
+
+function toggleChat() {
+  chatOpen = !chatOpen;
+  document.getElementById('aiChat').classList.toggle('open', chatOpen);
+  if (chatOpen) document.getElementById('aiInput').focus();
+}
+
+function addMsg(text, who) {
+  const box = document.getElementById('aiMessages');
+  const div = document.createElement('div');
+  div.className = `ai-msg ${who}`;
+  div.textContent = text;
+  box.appendChild(div);
+  box.scrollTop = box.scrollHeight;
+}
+
+function getBotReply(msg) {
+  const t = msg.toLowerCase();
+
+  if (/hola|buenas|buen|hey|hi/.test(t))
+    return '¡Hola! Estoy acá para ayudarte. Podés preguntarme sobre modelos, precios, envíos, reparaciones o cualquier cosa de Glowd.';
+
+  if (/precio|cuánto|cuanto|vale|cuesta|costo/.test(t))
+    return 'No publicamos precios fijos, varían según disponibilidad. Escribinos por WhatsApp y te respondemos al instante con el precio actualizado.';
+
+  if (/17 pro max/.test(t))
+    return 'Sí, tenemos iPhone 17 Pro Max 256GB sellado. Es el modelo más premium del momento. Consultá disponibilidad por WhatsApp.';
+
+  if (/17 pro/.test(t))
+    return 'Tenemos iPhone 17 Pro 256GB sellado. Cámara pro de 48MP y chip A19 Pro. Consultá por WhatsApp.';
+
+  if (/iphone 17|17\b/.test(t))
+    return 'Tenemos iPhone 17, 17 Pro y 17 Pro Max, todos en 256GB sellados. ¿Por cuál querés consultar?';
+
+  if (/iphone 16|16\b/.test(t))
+    return 'iPhone 16 disponible en 128GB y 256GB, sellados. Chip A18, carga rápida USB-C. Consultá por WhatsApp.';
+
+  if (/iphone 15|15\b/.test(t))
+    return 'iPhone 15 en 128GB y 256GB sellados. Gran opción calidad-precio con Dynamic Island. Consultá por WA.';
+
+  if (/iphone 14 pro|14 pro/.test(t))
+    return 'iPhone 14 Pro 256GB usado verificado. Incluye Dynamic Island y cámara de 48MP. Con garantía.';
+
+  if (/iphone 14|14\b/.test(t))
+    return 'iPhone 14 usado verificado en 128GB y 256GB. Todos revisados y con garantía. Consultá por WhatsApp.';
+
+  if (/iphone 13|13\b/.test(t))
+    return 'iPhone 13 usado verificado en 128GB y 256GB. Excelente estado, con garantía incluida.';
+
+  if (/modelos|stock|tienen|disponib|catálogo|catalogo/.test(t))
+    return 'Sellados: iPhone 15 (128/256GB), 16 (128/256GB), 17, 17 Pro y 17 Pro Max (256GB). Usados: iPhone 13 y 14 (128/256GB) y 14 Pro. Todos verificados.';
+
+  if (/usado|segunda|reacondicion/.test(t))
+    return 'Los usados son revisados y verificados antes de la venta: iPhone 13 (128/256GB), 14 (128/256GB) y 14 Pro (256GB). Todos con garantía.';
+
+  if (/sellado|nuevo|caja/.test(t))
+    return 'Los sellados llegan en caja cerrada con garantía de fábrica: iPhone 15, 16, 17, 17 Pro y 17 Pro Max.';
+
+  if (/canje|cambio|permuta|trade/.test(t))
+    return 'Sí, hacemos plan canje. Traé tu iPhone usado en buen estado y lo usamos como parte de pago. Consultanos el valor por WhatsApp.';
+
+  if (/envío|envio|manda|correo|despacho|país/.test(t))
+    return 'Enviamos a todo el país. Coordinamos el envío por WhatsApp y te damos seguimiento.';
+
+  if (/retiro|presencial|oficina|en mano/.test(t))
+    return 'Tenemos oficina en Santa Fe para retiro presencial. Coordiná el día y horario por WhatsApp.';
+
+  if (/pago|tarjeta|efectivo|transfer|mercado|cuota/.test(t))
+    return 'Aceptamos múltiples métodos de pago: transferencia, efectivo y tarjeta. Consultá opciones y cuotas por WhatsApp.';
+
+  if (/garantía|garantia/.test(t))
+    return 'Los sellados tienen garantía de fábrica. Los usados tienen garantía de nuestra parte. En todos los casos te cubrimos.';
+
+  if (/pantalla|display|roto|rajado|quebrado/.test(t))
+    return 'Hacemos cambio de pantalla con display original o compatible de alta calidad. Pedí presupuesto por WhatsApp.';
+
+  if (/batería|bateria|autonomía|se descarga/.test(t))
+    return 'Hacemos cambio de batería con componentes nuevos, ciclos 0. Tu equipo vuelve a durar como el primer día.';
+
+  if (/agua|líquido|mojado|humedad/.test(t))
+    return 'Sí, trabajamos daño por agua. Hacemos limpieza con ultrasonido y diagnóstico completo. Consultá por WhatsApp.';
+
+  if (/técnico|tecnico|reparar|servicio|arreglar|falla/.test(t))
+    return 'Hacemos: cambio de pantalla, batería, conector, cámara, Face ID, daño por agua, altavoces, micrófono y más. Diagnóstico sin cargo.';
+
+  if (/airpods|audífonos|audifonos/.test(t))
+    return 'Sí, tenemos AirPods Pro originales. Cancelación activa de ruido y audio espacial. Consultá disponibilidad.';
+
+  if (/ray.ban|rayban|lentes|anteojos/.test(t))
+    return 'Sí, tenemos Ray-Ban Meta. Grabá, escuchá y conectá sin manos. Muy pedidos. Consultá disponibilidad.';
+
+  if (/cargador|cable|usb/.test(t))
+    return 'Tenemos Cargador 20W USB-C original Apple, compatible con todos los iPhone desde el 8.';
+
+  if (/horario|cuándo|cuando|atienden/.test(t))
+    return 'Respondemos por WhatsApp todos los días. Para retiros presenciales en Santa Fe coordinamos día y hora.';
+
+  if (/instagram|ig|redes/.test(t))
+    return 'Nuestro Instagram es @glowd_ar. Ahí publicamos stock y novedades.';
+
+  return 'Buena pregunta. Para eso te conviene consultarle directo a Glowd por WhatsApp, te responden al instante con info actualizada.';
+}
+
+function sendMsg() {
+  const inp = document.getElementById('aiInput');
+  const text = inp.value.trim();
+  if (!text) return;
+  inp.value = '';
+  addMsg(text, 'user');
+
+  setTimeout(() => {
+    addMsg(getBotReply(text), 'bot');
+  }, 420);
+}
+
+function askQuick(q) {
+  addMsg(q, 'user');
+  setTimeout(() => addMsg(getBotReply(q), 'bot'), 380);
+}
+</script>
+
+</body>
+</html>
